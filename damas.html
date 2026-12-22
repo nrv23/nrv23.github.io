@@ -1,0 +1,276 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Damas retro</title><style>:root{color-scheme:dark;--green:#b6f477;--orange:#f1b463;--muted-foreground:#a2b3ad;font:16px system-ui,sans-serif}body{margin:0;padding:15px;background:#151f24;color:#f5f6f2}.text-small{font-size:12px}.text-muted{color:var(--muted-foreground)}.btn,.form-select{font:inherit;color:#f5f6f2;background:#25352c;border:1px solid #526959;border-radius:8px;padding:9px 12px}.btn{cursor:pointer}.btn:hover{border-color:#b6f477}.btn[aria-pressed=true]{border-color:#80ad66}.cursor-interaction{cursor:pointer}button:focus-visible{outline:2px solid #b6f477;outline-offset:2px}button:disabled{cursor:default}</style></head><body><div id="damas-retro-sfx">
+  <style>
+    #damas-retro-sfx{max-width:540px;margin-inline:auto;display:grid;gap:12px}
+    #damas-retro-sfx .score{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    #damas-retro-sfx .player{display:flex;align-items:center;gap:8px}
+    #damas-retro-sfx .player:last-child{text-align:right}
+    #damas-retro-sfx .mini{width:23px;height:23px;flex:none;border-radius:50%}
+    #damas-retro-sfx .piece,#damas-retro-sfx .mini{box-sizing:border-box;position:relative;background:radial-gradient(circle at 32% 24%,#fff7e2,#e3c58e 68%,#b88a50);border:2px solid #a27946;box-shadow:inset 0 0 0 2px #f4dfb8,0 2px 2px #0005;color:#59401f}
+    #damas-retro-sfx .black{background:radial-gradient(circle at 32% 24%,#6b7880,#303a42 68%,#172126);border-color:#17252e;box-shadow:inset 0 0 0 2px #71818a,0 2px 2px #0004;color:#f8d88e}
+    #damas-retro-sfx .status{display:flex;align-items:center;gap:8px;min-height:28px}
+    #damas-retro-sfx .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+    #damas-retro-sfx .status.thinking .dot{background:var(--orange)}
+    #damas-retro-sfx .boardwrap{display:grid;grid-template-columns:18px minmax(0,1fr);grid-template-rows:auto 18px;gap:3px}
+    #damas-retro-sfx .ranks,#damas-retro-sfx .files{display:grid;grid-template-rows:repeat(8,1fr);text-align:center;align-items:center}
+    #damas-retro-sfx .files{grid-template-rows:none;grid-template-columns:repeat(8,1fr);grid-column:2}
+    #damas-retro-sfx .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:4px solid light-dark(#4c3d30,#a0886d);border-radius:6px;overflow:hidden;aspect-ratio:1}
+    #damas-retro-sfx .sq{appearance:none;border:0;border-radius:0;padding:0;position:relative;display:grid;place-items:center;min-width:0;min-height:0;background:light-dark(#e7d4b0,#d6c4a2)}
+    #damas-retro-sfx .sq.dark{background:light-dark(#8b654a,#71553f)}
+    #damas-retro-sfx .sq.last{box-shadow:inset 0 0 0 2px #ebd182b0}
+    #damas-retro-sfx .sq.selected{box-shadow:inset 0 0 0 3px #ffdb73}
+    #damas-retro-sfx .sq:focus-visible{outline:3px solid #edc56b;outline-offset:-3px;z-index:3}
+    #damas-retro-sfx .piece{display:grid;place-items:center;width:80%;aspect-ratio:1;border-radius:50%;pointer-events:none}
+    #damas-retro-sfx .piece:before{content:'';position:absolute;inset:17%;border:1px solid currentColor;opacity:.35;border-radius:50%}
+    #damas-retro-sfx .piece.king:after{content:'♛';position:relative;font-weight:500;line-height:1}
+    #damas-retro-sfx .sq.eligible .piece{outline:2px solid #f3d66d;outline-offset:1px}
+    #damas-retro-sfx .sq.target:after{content:'';width:25%;aspect-ratio:1;border-radius:50%;background:#ffe294;box-shadow:0 0 0 3px #fff1bb55;pointer-events:none}
+    #damas-retro-sfx .actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    #damas-retro-sfx .difficulty{display:flex;align-items:center;gap:7px}
+    #damas-retro-sfx .difficulty select{width:auto}
+    #damas-retro-sfx .move{min-height:18px}
+    #damas-retro-sfx .musicrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  </style>
+  <div class="score">
+    <div class="player"><span class="mini black"></span><div><strong id="dr-cpu-label">Computadora</strong><div class="text-small text-muted" id="dr-black">12 fichas</div></div></div>
+    <div class="player"><div><strong id="dr-player-label">Jugador 1</strong><div class="text-small text-muted" id="dr-white">12 fichas</div></div><span class="mini"></span></div>
+  </div>
+  <div class="status" id="dr-status" role="status" aria-live="polite"><span class="dot"></span><span id="dr-message">Tu turno · elegí una ficha</span></div>
+  <div class="boardwrap">
+    <div class="ranks text-small text-muted"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+    <div class="board" id="dr-board" aria-label="Tablero de damas"></div>
+    <div class="files text-small text-muted"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+  </div>
+  <div class="text-small text-muted move" id="dr-last">Tocá una ficha y luego una casilla marcada.</div>
+  <div class="actions">
+    <label class="difficulty"><span id="dr-level-label">Nivel</span> <select class="form-select" id="dr-level" aria-label="Dificultad"><option value="1">Fácil</option><option value="3" selected>Normal</option><option value="5">Difícil</option></select></label>
+    <button type="button" class="btn" id="dr-reset">Nueva partida</button>
+  </div>
+  <div class="musicrow">
+    <button type="button" class="btn" id="dr-music" aria-pressed="false">♫ Activar música</button>
+    <button type="button" class="btn" id="dr-effects" aria-pressed="true">Efectos: sí</button>
+    <span class="text-small text-muted" id="dr-audio-status" aria-live="polite">8 bits · se activa al jugar</span>
+  </div>
+  <script>
+  (function(){
+    const root=document.getElementById('damas-retro-sfx'), $=id=>root.querySelector('#'+id);
+    let gameLang=new URLSearchParams(location.search).get('lang')==='en'?'en':'es';
+    const gameEnglish={
+      'Damas retro':'Retro checkers','Computadora':'Computer','Jugador 1':'Player 1','Nivel':'Level','Dificultad':'Difficulty','Fácil':'Easy','Normal':'Normal','Difícil':'Hard','Nueva partida':'New game','Tablero de damas':'Checkers board',
+      'Efectos: sí':'Effects: on','Efectos: no':'Effects: off','♫ Silenciar música':'♫ Mute music','♫ Activar música':'♫ Enable music',
+      '8 bits · reproduciendo':'8-bit · playing','8 bits · partida terminada':'8-bit · game over','8 bits · se activa al jugar':'8-bit · starts when you play','8 bits · silenciada':'8-bit · muted',
+      'Audio no disponible · tocá Activar música':'Audio unavailable · tap Enable music','Empezá una nueva partida para escucharla':'Start a new game to hear the music',
+      '¡Ganaste!':'You win!','La computadora ganó.':'The computer wins.','Tablas · empate.':'Draw · game tied.',
+      'La computadora está pensando…':'The computer is thinking…','Continuá capturando con la misma ficha':'Continue capturing with the same piece','Tu turno · captura obligatoria':'Your turn · capture required','Elegí una casilla marcada':'Choose a highlighted square','Tu turno · elegí una ficha':'Your turn · select a piece',
+      'Última jugada: ':'Last move: ','Tocá una ficha y luego una casilla marcada.':'Tap a piece, then a highlighted square.',
+      'tu ':'your ','rival ':'opponent ','dama':'king','ficha':'piece','fichas':'pieces','corona':'king','coronas':'kings',' vacía':' empty',', movimiento disponible':', available move'
+    };
+    const tr=v=>gameLang==='en'?(gameEnglish[v]||v):v;
+    function syncLanguage(){
+      document.documentElement.lang=gameLang;document.title=tr('Damas retro');
+      $('dr-cpu-label').textContent=tr('Computadora');$('dr-player-label').textContent=tr('Jugador 1');
+      $('dr-level-label').textContent=tr('Nivel');$('dr-level').setAttribute('aria-label',tr('Dificultad'));
+      ['Fácil','Normal','Difícil'].forEach((v,i)=>$('dr-level').options[i].textContent=tr(v));
+      $('dr-reset').textContent=tr('Nueva partida');$('dr-board').setAttribute('aria-label',tr('Tablero de damas'));
+      $('dr-effects').textContent=tr(effectsEnabled?'Efectos: sí':'Efectos: no');render();audioUI();
+    }
+
+    const boardEl=$('dr-board'), dirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
+    const valid=(r,c)=>r>=0&&r<8&&c>=0&&c<8, idx=(r,c)=>r*8+c, rc=i=>[i>>3,i%8];
+    const side=p=>Math.sign(p), coord=i=>'abcdefgh'[i%8]+(8-(i>>3));
+    let b, turn, selected, forced, last, result, quiet, history, timer, generation=0;
+    // Original chiptune: two pulse voices and a triangle bass. All notes are generated locally.
+    const melody=[
+      76,0,79,81,79,76,74,0, 72,76,79,0,81,79,76,0,
+      74,0,77,79,77,74,72,0, 71,74,77,0,76,74,71,0,
+      76,0,79,83,81,79,76,0, 69,72,76,0,79,76,72,0,
+      74,77,81,0,79,77,74,0, 71,74,79,0,76,74,72,0
+    ];
+    const chords=[[48,55,60,64],[45,52,57,60],[50,57,62,65],[43,50,55,59],[48,55,60,64],[45,52,57,60],[50,57,62,65],[43,50,55,59]];
+    const tempo=144, beat=60/tempo/2;
+    let audio=null, master=null, loopTimer=null, playing=false, enabled=true, audioGeneration=0, noteIndex=0, nextTime=0, active=new Set();
+    const hz=m=>440*Math.pow(2,(m-69)/12);
+    let effectsEnabled=true, effects=new Set(), effectEpoch=0;
+    async function unlockAudio(){
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)throw Error('unavailable');
+      if(!audio||audio.state==='closed')audio=new Audio();
+      if(audio.state!=='running')await audio.resume();
+      if(audio.state!=='running')throw Error('blocked');
+      return audio;
+    }
+    function stopEffects(){
+      effectEpoch++;
+      for(const osc of effects){try{osc.stop()}catch(e){}}
+      effects.clear();
+    }
+    async function moveSound(player){
+      if(!effectsEnabled||document.hidden)return;
+      const epoch=effectEpoch;
+      try{
+        const ctx=await unlockAudio();
+        if(epoch!==effectEpoch||!effectsEnabled||document.hidden)return;
+        // Bright ascending notes for the human, low descending notes for the opponent.
+        const notes=player===1?[84,88]:[60,55];
+        const start=ctx.currentTime+.005;
+        notes.forEach((note,i)=>{
+          const osc=ctx.createOscillator(),env=ctx.createGain(),t=start+i*.065;
+          osc.type=player===1?'square':'triangle';
+          osc.frequency.setValueAtTime(hz(note),t);
+          env.gain.setValueAtTime(.0001,t);
+          env.gain.exponentialRampToValueAtTime(player===1?.042:.085,t+.008);
+          env.gain.exponentialRampToValueAtTime(.0001,t+.072);
+          osc.connect(env);env.connect(ctx.destination);effects.add(osc);
+          osc.onended=()=>{effects.delete(osc);osc.disconnect();env.disconnect()};
+          osc.start(t);osc.stop(t+.08);
+        });
+      }catch(e){}
+    }
+    $('dr-effects').addEventListener('click',()=>{
+      effectsEnabled=!effectsEnabled;
+      $('dr-effects').setAttribute('aria-pressed',String(effectsEnabled));
+      $('dr-effects').textContent=tr(effectsEnabled?'Efectos: sí':'Efectos: no');
+      if(!effectsEnabled)stopEffects();else unlockAudio().catch(()=>{});
+    });
+    function audioUI(msg){
+      $('dr-music').setAttribute('aria-pressed',String(playing));
+      $('dr-music').textContent=tr(playing?'♫ Silenciar música':'♫ Activar música');
+      $('dr-audio-status').textContent=tr(msg||(playing?'8 bits · reproduciendo':result?'8 bits · partida terminada':enabled?'8 bits · se activa al jugar':'8 bits · silenciada'));
+    }
+    function tone(note,start,len,type,volume){
+      if(!note||!master)return;
+      const oscillator=audio.createOscillator(), gain=audio.createGain();
+      oscillator.type=type;oscillator.frequency.setValueAtTime(hz(note),start);
+      gain.gain.setValueAtTime(0,start);
+      gain.gain.linearRampToValueAtTime(volume,start+.007);
+      gain.gain.setValueAtTime(volume*.82,start+len*.63);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+len);
+      oscillator.connect(gain);gain.connect(master);
+      active.add(oscillator);oscillator.onended=()=>{active.delete(oscillator);oscillator.disconnect();gain.disconnect()};
+      oscillator.start(start);oscillator.stop(start+len+.012);
+    }
+    function schedule(){
+      if(!playing||!audio||audio.state!=='running')return;
+      if(nextTime<audio.currentTime-.05)nextTime=audio.currentTime+.025;
+      while(nextTime<audio.currentTime+.19){
+        const i=noteIndex%melody.length, pos=i%8, chord=chords[Math.floor(i/8)];
+        tone(melody[i],nextTime,beat*.83,'square',.062);
+        tone(chord[pos%4]+12,nextTime,beat*.36,'square',.018);
+        if(pos%2===0)tone(chord[pos===4?1:0]-12,nextTime,beat*1.63,'triangle',.13);
+        noteIndex++;nextTime+=beat;
+      }
+    }
+    function stopMusic(){
+      audioGeneration++;playing=false;
+      if(loopTimer!==null){clearInterval(loopTimer);loopTimer=null}
+      for(const oscillator of active){try{oscillator.stop()}catch(e){}}
+      active.clear();
+      if(master){try{master.disconnect()}catch(e){} master=null}
+      audioUI();
+    }
+    async function startMusic(restart=false){
+      if(!enabled||result||document.hidden)return;
+      if(playing&&!restart)return;
+      stopMusic();const ticket=audioGeneration;
+      try{
+        await unlockAudio();
+        if(ticket!==audioGeneration||!enabled||result||document.hidden)return;
+        if(audio.state!=='running')throw Error('blocked');
+        master=audio.createGain();master.gain.value=.30;master.connect(audio.destination);
+        if(restart)noteIndex=0;
+        nextTime=audio.currentTime+.035;playing=true;schedule();
+        loopTimer=setInterval(schedule,50);audioUI();
+      }catch(e){if(ticket===audioGeneration)audioUI('Audio no disponible · tocá Activar música')}
+    }
+    $('dr-music').addEventListener('click',()=>{
+      if(playing){enabled=false;stopMusic()}else{enabled=true;if(result){audioUI('Empezá una nueva partida para escucharla');return}startMusic(false)}
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopEffects()}});
+    window.addEventListener('pagehide',()=>{stopMusic();stopEffects()});
+    function init(){
+      clearTimeout(timer);generation++;stopMusic();stopEffects();noteIndex=0;
+      b=Array(64).fill(0);for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2)b[idx(r,c)]=r<3?-1:r>4?1:0;
+      turn=1;selected=-1;forced=-1;last=[];result='';quiet=0;history=new Map();remember();render();audioUI();
+    }
+    function steps(board,i,capture){
+      const p=board[i];if(!p)return [];
+      const [r,c]=rc(i),king=Math.abs(p)===2,out=[];
+      for(const [dr,dc] of dirs){
+        if(!capture&&!king&&dr!==-side(p))continue;
+        if(!king){
+          const a=r+dr,z=c+dc;if(!valid(a,z))continue;
+          const q=idx(a,z);if(!capture){if(board[q]===0)out.push({from:i,to:q,take:-1});continue}
+          const x=a+dr,y=z+dc;if(valid(x,y)&&side(board[q])===-side(p)&&board[idx(x,y)]===0)out.push({from:i,to:idx(x,y),take:q});
+          continue;
+        }
+        let a=r+dr,z=c+dc,victim=-1;
+        while(valid(a,z)){const j=idx(a,z),v=board[j];if(v){if(!capture||victim!==-1||side(v)===side(p))break;victim=j}else if(!capture||victim!==-1)out.push({from:i,to:j,take:victim});a+=dr;z+=dc}
+      }return out;
+    }
+    function legal(board,t){let caps=[],moves=[];for(let i=0;i<64;i++)if(side(board[i])===t){caps.push(...steps(board,i,true));moves.push(...steps(board,i,false))}return caps.length?caps:moves}
+    function step(board,m){const p=board[m.from];board[m.from]=0;board[m.to]=p;if(m.take>=0)board[m.take]=0}
+    function promote(board,i){if((board[i]===1&&i<8)||(board[i]===-1&&i>=56)){board[i]*=2;return true}return false}
+    function fullMoves(board,t){
+      const out=[];function extend(nb,path){const m=path[path.length-1],next=m.take>=0?steps(nb,m.to,true):[];if(next.length){for(const n of next){const nextBoard=nb.slice();step(nextBoard,n);extend(nextBoard,path.concat(n))}}else{promote(nb,m.to);out.push({board:nb,path})}}
+      for(const m of legal(board,t)){const nb=board.slice();step(nb,m);extend(nb,[m])}return out;
+    }
+    function evaluate(board){
+      let v=0;for(let i=0;i<64;i++){const p=board[i];if(!p)continue;const [r,c]=rc(i),advance=p<0?r:7-r,center=(3.5-Math.abs(r-3.5))+(3.5-Math.abs(c-3.5));v+=-side(p)*(Math.abs(p)===2?288+center*3:100+advance*4+center*4+((p<0&&r===0)||(p>0&&r===7)?8:0))}return v;
+    }
+    let nodes=0,deadline=0;
+    function search(board,t,depth,alpha,beta){
+      nodes++;if(nodes>14000||Date.now()>deadline)return evaluate(board);
+      const moves=fullMoves(board,t);if(!moves.length)return t===-1?-100000-depth:100000+depth;
+      if(depth<=0)return evaluate(board);
+      moves.sort((a,c)=>t===-1?evaluate(c.board)-evaluate(a.board):evaluate(a.board)-evaluate(c.board));
+      let score=t===-1?-Infinity:Infinity;
+      for(const m of moves){const val=search(m.board,-t,depth-1,alpha,beta);if(t===-1){score=Math.max(score,val);alpha=Math.max(alpha,score)}else{score=Math.min(score,val);beta=Math.min(beta,score)}if(beta<=alpha)break}return score;
+    }
+    function choose(board,depth){
+      const moves=fullMoves(board,-1);if(!moves.length)return null;moves.sort((a,c)=>evaluate(c.board)-evaluate(a.board));
+      let best=moves[0],score=-Infinity;nodes=0;deadline=Date.now()+330;
+      for(const m of moves){const val=search(m.board,1,depth-1,score,Infinity)+(depth===1?Math.random()*27:Math.random()*.1);if(val>score){score=val;best=m}if(Date.now()>deadline||nodes>14000)break}return best;
+    }
+    function remember(){const key=b.join(',')+'|'+turn,count=(history.get(key)||0)+1;history.set(key,count);return count}
+    function finishTurn(path,crowned){
+      quiet=path.some(m=>m.take>=0)||crowned?0:quiet+1;turn=-turn;selected=-1;forced=-1;
+      if(!legal(b,turn).length)result=turn===-1?'¡Ganaste!':'La computadora ganó.';
+      else if(remember()>=3||quiet>=80)result='Tablas · empate.';
+      last=path;if(result)stopMusic();render();
+      if(!result&&turn===-1){const g=generation;timer=setTimeout(()=>{if(g!==generation)return;const m=choose(b,Number($('dr-level').value));if(!m)return;const prev=b,end=m.path[m.path.length-1],crowned=Math.abs(prev[m.path[0].from])===1&&Math.abs(m.board[end.to])===2;b=m.board;moveSound(-1);finishTurn(m.path,crowned)},280)}
+    }
+    function click(i){
+      if(turn!==1||result)return;
+      if(enabled&&!playing)startMusic(false);else if(effectsEnabled)unlockAudio().catch(()=>{});
+      const moves=forced>=0?steps(b,forced,true):legal(b,1),m=moves.find(m=>m.from===selected&&m.to===i);
+      if(m){const path=forced>=0?last.concat(m):[m];step(b,m);moveSound(1);last=path;if(m.take>=0&&steps(b,m.to,true).length){forced=m.to;selected=m.to;render();return}finishTurn(path,promote(b,m.to));return}
+      if(forced<0&&moves.some(m=>m.from===i)){selected=i===selected?-1:i;render()}
+    }
+    function render(){
+      const moves=turn===1&&!result?(forced>=0?steps(b,forced,true):legal(b,1)):[];
+      const eligible=new Set(moves.map(m=>m.from)),targets=new Set(moves.filter(m=>m.from===selected).map(m=>m.to)),lastSquares=new Set(last.flatMap(m=>[m.from,m.to]));
+      const focus=document.activeElement?.dataset?.square;boardEl.replaceChildren();
+      for(let i=0;i<64;i++){
+        const [r,c]=rc(i),dark=(r+c)%2!==0,p=b[i],tile=document.createElement('button');tile.type='button';tile.dataset.square=i;
+        tile.className='sq cursor-interaction'+(dark?' dark':'')+(lastSquares.has(i)?' last':'')+(i===selected?' selected':'')+(eligible.has(i)?' eligible':'')+(targets.has(i)?' target':'');
+        tile.setAttribute('aria-label',coord(i)+(p?' '+tr(p>0?'tu ':'rival ')+tr(Math.abs(p)===2?'dama':'ficha'):tr(' vacía'))+(targets.has(i)?tr(', movimiento disponible'):''));
+        if(!dark)tile.disabled=true;if(p){const piece=document.createElement('span');piece.className='piece'+(p<0?' black':'')+(Math.abs(p)===2?' king':'');tile.append(piece)}
+        tile.addEventListener('click',()=>click(i));boardEl.append(tile);
+      }
+      if(focus!=null)boardEl.querySelector('[data-square="'+focus+'"]')?.focus({preventScroll:true});
+      for(const [t,id] of [[-1,'dr-black'],[1,'dr-white']]){const count=b.filter(p=>side(p)===t).length,kings=b.filter(p=>p===2*t).length;$(id).textContent=count+' '+tr(count===1?'ficha':'fichas')+(kings?' · '+kings+' '+tr(kings===1?'corona':'coronas'):'')}
+      $('dr-status').classList.toggle('thinking',turn===-1&&!result);
+      $('dr-message').textContent=tr(result||(turn===-1?'La computadora está pensando…':forced>=0?'Continuá capturando con la misma ficha':moves.some(m=>m.take>=0)?'Tu turno · captura obligatoria':selected>=0?'Elegí una casilla marcada':'Tu turno · elegí una ficha'));
+      $('dr-last').textContent=last.length?tr('Última jugada: ')+[coord(last[0].from),...last.map(m=>coord(m.to))].join(last[0].take>=0?' × ':' → '):tr('Tocá una ficha y luego una casilla marcada.');
+    }
+    $('dr-reset').addEventListener('click',()=>{init();if(enabled)startMusic(true)});init();syncLanguage();
+    window.addEventListener('message',e=>{if(e.source===window.parent&&e.origin===location.origin&&e.data?.type==='portfolio-language'){gameLang=e.data.lang==='en'?'en':'es';syncLanguage()}});
+    // Report the content height (not viewport height) so the parent can fit the game on any screen.
+    if(window.parent!==window&&'ResizeObserver' in window){
+      const sendHeight=()=>window.parent.postMessage({type:'checkers-height',height:root.getBoundingClientRect().height+30},location.origin);
+      new ResizeObserver(sendHeight).observe(root);sendHeight();
+    }
+
+  })();
+  </script>
+</div>
+</body></html>
