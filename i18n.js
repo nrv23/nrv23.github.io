@@ -1,5 +1,35 @@
 // English translations for the portfolio. The Spanish source stays in the page.
 const english = {
+ "Completa este campo.":"Please fill out this field.",
+ "Introduce un correo electrónico válido.":"Enter a valid email address.",
+ "Tecnologías":"Tech stack",
+ "Laboratorio":"Lab",
+ "Desarrollador Full Stack":"Full Stack Developer",
+ "FULL STACK / ARQUITECTURA":"FULL STACK / ARCHITECTURE",
+ "API y lógica de negocio":"API & business logic",
+ "ENFOQUE":"FOCUS",
+ "Datos":"Data",
+ "Asíncrono":"Async",
+ "CREAR · DESPLEGAR · EVOLUCIONAR":"BUILD · DEPLOY · EVOLVE",
+ "Desarrollador de software · Contratista":"Software Developer · Contractor",
+ "Backend y APIs":"Backend & APIs",
+ "PORTAFOLIO":"PORTFOLIO",
+ "TECNOLOGÍAS":"TECH STACK",
+ "Datos y mensajería":"Data & messaging",
+ "LABORATORIO INTERACTIVO":"INTERACTIVE LAB",
+ "DAMAS":"CHECKERS",
+ "EDICIÓN 8 BITS":"8-BIT EDITION",
+ "JUGADOR 01":"PLAYER 01",
+ "CONTRA CPU":"VS CPU",
+ "Dejá este campo vacío":"Leave this field empty",
+ "API de cupones de descuento":"Discount Coupon API",
+ "API POS para farmacias":"Pharmacy POS API",
+ "CRM administrativo — Abbott":"Administrative CRM — Abbott",
+ "Tienda de videojuegos":"Video Game E-commerce",
+ "Laboratorios de Node.js":"Node.js Runtime Labs",
+ "Procesos hijo":"Child Processes",
+ "Flujos de datos":"Streams",
+ "SAN JOSÉ, COSTA RICA":"SAN JOSÉ, COSTA RICA",
  "Nombre":"Name","Correo electrónico":"Email address","Asunto":"Subject","Mensaje":"Message","Tus datos se enviarán a través de Formspree únicamente para responder a tu mensaje.":"Your information will be sent through Formspree only to respond to your message.",
  "Enviar mensaje":"Send message","Enviando mensaje...":"Sending message...","¡Mensaje enviado! Gracias por contactarme.":"Message sent! Thank you for reaching out.","No se pudo enviar el mensaje. Revisa los datos o inténtalo más tarde.":"Your message could not be sent. Check your details or try again later.","Se alcanzó el límite de envíos. Inténtalo más tarde o usa el correo directo.":"The submission limit was reached. Try again later or use the direct email link.","No pudimos confirmar el envío. Revisa tu conexión antes de volver a intentarlo.":"We could not confirm your submission. Check your connection before trying again.",
 
@@ -67,4 +97,5 @@ const english = {
 };
 let language="es";
 try{language=localStorage.getItem("nr-language")==="en"?"en":"es"}catch(e){}
-const t=(value,lang=language)=>lang==="en"?(english[value]||value):value;
+const hasTranslation=value=>Object.prototype.hasOwnProperty.call(english,value);
+const t=(value,lang=language)=>lang==="en"&&hasTranslation(value)?english[value]:value;

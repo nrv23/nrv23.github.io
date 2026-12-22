@@ -1,6 +1,10 @@
 # Nataniel Rodríguez Venegas — Full Stack Developer
 
-Versión 7 del portafolio estático (HTML, CSS, JavaScript). Incluye formulario de contacto integrado con Formspree y juego de damas.
+Versión 8 del portafolio estático (HTML, CSS, JavaScript). Incluye formulario de contacto integrado con Formspree y juego de damas.
+
+## Cambios v8
+
+Traducción completa ES/EN de navegación, títulos, diagrama, proyectos, tecnologías, contacto y damas. El idioma se mantiene al recargar y al abrir el juego. Los nombres de marcas, tecnologías y términos técnicos convencionales no se traducen.
 
 ## Ejecutar localmente
 
@@ -30,4 +34,3 @@ El endpoint público de Formspree está configurado en el atributo action de ind
 - i18n.js: traducciones.
 - damas.html: juego, IA y audio sintetizado.
 - .nojekyll: publicación estática.
-# nrv23.github.io

@@ -71,7 +71,7 @@
       $('dr-level-label').textContent=tr('Nivel');$('dr-level').setAttribute('aria-label',tr('Dificultad'));
       ['Fácil','Normal','Difícil'].forEach((v,i)=>$('dr-level').options[i].textContent=tr(v));
       $('dr-reset').textContent=tr('Nueva partida');$('dr-board').setAttribute('aria-label',tr('Tablero de damas'));
-      $('dr-effects').textContent=tr(effectsEnabled?'Efectos: sí':'Efectos: no');render();audioUI();
+      $('dr-effects').textContent=tr(effectsEnabled?'Efectos: sí':'Efectos: no');render();audioUI(audioMessage);
     }
 
     const boardEl=$('dr-board'), dirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
@@ -131,7 +131,9 @@
       $('dr-effects').textContent=tr(effectsEnabled?'Efectos: sí':'Efectos: no');
       if(!effectsEnabled)stopEffects();else unlockAudio().catch(()=>{});
     });
+    let audioMessage;
     function audioUI(msg){
+      audioMessage=msg;
       $('dr-music').setAttribute('aria-pressed',String(playing));
       $('dr-music').textContent=tr(playing?'♫ Silenciar música':'♫ Activar música');
       $('dr-audio-status').textContent=tr(msg||(playing?'8 bits · reproduciendo':result?'8 bits · partida terminada':enabled?'8 bits · se activa al jugar':'8 bits · silenciada'));
