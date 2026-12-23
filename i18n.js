@@ -1,5 +1,10 @@
 // English translations for the portfolio. The Spanish source stays in the page.
 const english = {
+ "PLATAFORMAS RETRO":"RETRO PLATFORMER",
+ "Corré, saltá sobre obstáculos y recuperá paquetes de datos en una ciudad de píxeles. Llegá a la terminal final antes de perder tus tres vidas.":"Run, jump over obstacles and recover data packets in a pixel city. Reach the final terminal before losing your three lives.",
+ "Jugar Byte Runner":"Play Byte Runner",
+ "Vista previa de Byte Runner: robot en una ciudad de píxeles":"Byte Runner preview: a robot in a pixel city",
+ "Juego de plataformas Byte Runner":"Byte Runner platform game",
  "Completa este campo.":"Please fill out this field.",
  "Introduce un correo electrónico válido.":"Enter a valid email address.",
  "Tecnologías":"Tech stack",

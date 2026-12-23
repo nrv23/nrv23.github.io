@@ -1,10 +1,14 @@
 # Nataniel Rodríguez Venegas — Full Stack Developer
 
-Versión 8 del portafolio estático (HTML, CSS, JavaScript). Incluye formulario de contacto integrado con Formspree y juego de damas.
+Versión 10 del portafolio estático (HTML, CSS, JavaScript). Incluye formulario de contacto integrado con Formspree y juego de damas.
 
 ## Cambios v8
 
 Traducción completa ES/EN de navegación, títulos, diagrama, proyectos, tecnologías, contacto y damas. El idioma se mantiene al recargar y al abrir el juego. Los nombres de marcas, tecnologías y términos técnicos convencionales no se traducen.
+
+## Byte Runner
+
+Juego de plataformas original de 8 bits con Canvas 2D, 3 vidas, puntos de control, datos coleccionables, obstáculos, enemigos, sonido sintetizado y controles táctiles/teclado. Se integra sin dependencias en el laboratorio; al abrir un juego se cierra el otro. Incluye la corrección v9 de espacios y saltos de línea en traducciones.
 
 ## Ejecutar localmente
 

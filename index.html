@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#101619">
     <title>Nataniel Rodríguez Venegas — Desarrollador Full Stack</title>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem("nr-theme") || "dark" } catch (e) { }</script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 
 <body>
@@ -330,6 +330,25 @@
                 </div><iframe id="game-frame" title="Juego de damas retro contra la computadora" loading="lazy"
                     allow="autoplay" sandbox="allow-scripts allow-same-origin"></iframe>
             </div>
+            <div class="lab runner-card reveal">
+                <div class="lab-copy">
+                    <p class="eyebrow">PLATAFORMAS RETRO</p>
+                    <h2>Byte Runner</h2>
+                    <p>Corré, saltá sobre obstáculos y recuperá paquetes de datos en una ciudad de píxeles. Llegá a la
+                        terminal final antes de perder tus tres vidas.</p>
+                    <div class="tags"><span>Canvas 2D</span><span>JavaScript</span><span>Web Audio</span></div><button
+                        id="play-runner" class="button primary">Jugar Byte Runner</button>
+                </div>
+                <div class="runner-art"><img src="byte-runner-preview.png"
+                        alt="Vista previa de Byte Runner: robot en una ciudad de píxeles" width="480" height="270"
+                        loading="lazy"></div>
+            </div>
+            <div id="runner-area" hidden>
+                <div class="game-toolbar">
+                    <h3>Byte Runner</h3><button class="button secondary" id="close-runner">Cerrar juego</button>
+                </div><iframe id="runner-frame" title="Juego de plataformas Byte Runner" loading="lazy" allow="autoplay"
+                    sandbox="allow-scripts allow-same-origin"></iframe>
+            </div>
         </section>
         <section id="contacto" class="contact">
             <div class="shell section contact-inner reveal">
@@ -357,7 +376,8 @@
                     <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true"
                         hidden></p>
                 </form>
-                <div class="contact-links"><a class="button secondary"
+                <div class="contact-links"><a class="button secondary" href="mailto:nrv2391@gmail.com">Enviar un
+                        correo</a><a class="button secondary"
                         href="https://www.linkedin.com/in/nataniel-rodriguez-venegas-ba9776127" target="_blank"
                         rel="noopener noreferrer">LinkedIn</a><a class="button secondary"
                         href="https://github.com/nrv23" target="_blank" rel="noopener noreferrer">GitHub</a></div>
@@ -366,8 +386,8 @@
     </main>
     <footer class="shell footer"><a class="brand" href="#inicio">NR<span>.</span></a><span>© 2026 Nataniel Rodríguez
             Venegas · Costa Rica</span><a href="#inicio">Volver al inicio</a></footer>
-    <script src="i18n.js?v=8"></script>
-    <script src="app.js?v=9"></script>
+    <script src="i18n.js?v=10"></script>
+    <script src="app.js?v=10"></script>
 </body>
 
 </html>

@@ -150,3 +150,12 @@ main>section,.light-section,.contact{min-width:0}
 .contact-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:600px){.contact-fields{grid-template-columns:1fr}.contact-submit{width:100%}}
 .contact-status[hidden]{display:none}
+
+/* Byte Runner: second arcade card and responsive embedded game. */
+.runner-card{margin-top:20px}
+.runner-art{min-width:0;width:100%;padding:11px;border-radius:12px;background:#10182c;border:1px solid #547b8b;box-shadow:0 12px 34px #0003}
+.runner-art img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+#runner-area{max-width:840px;margin:0 auto;scroll-margin-top:80px}
+#runner-area .game-toolbar{max-width:840px}
+#runner-frame{width:100%;max-width:none;height:660px;min-height:390px;display:block;border:0;border-radius:12px;background:#101923}
+@media(max-width:660px){#runner-frame{height:490px;min-height:390px}}
